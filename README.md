@@ -19,7 +19,7 @@ Both the approaches require consumer key and .p12 file as received from [Masterc
 - Select .p12 file from zip and copy it to `src\main\resources` in the project folder.
 - Open `[project folder]\src\main\resources\mastercard-api.properties` and configure below parameters.
     
-    >**mastercard.api.environment.sandbox.endPointURL=http://sandbox.api.mastercard.com**, its a static field, will be used as a host to make API calls.
+    >**mastercard.api.environment.sandbox.endPointURL=https://sandbox.api.mastercard.com/**, it's a static field, will be used as a host to make API calls.
     
     >**mastercard.api.environment.sandbox.partnerId=SANDBOX_1234567**, this refers to partnerId of sandbox environment. This is a static field and need not be changed. If you wish, you can change it with your preferred partnerId.
     
@@ -31,7 +31,7 @@ Both the approaches require consumer key and .p12 file as received from [Masterc
       
     >**mastercard.api.authentication.keystore.keyalias=keyalias**, this is the default value of key alias. If it is modified, use the updated one from keys section in [Mastercard Developers](https://developer.mastercard.com/dashboard).
     
-    >**mastercard.api.authentication.keystore.password=keystorepassword**, this is the default value of key alias. If it is modified, use the updated one from keys section in [Mastercard Developers](https://developer.mastercard.com/dashboard).
+    >**mastercard.api.authentication.keystore.password=keystorepassword**, this is the default value of keystore password. If it is modified, use the updated one from keys section in [Mastercard Developers](https://developer.mastercard.com/dashboard).
     
     **OPTIONAL CONFIGURATION**
     
@@ -120,35 +120,35 @@ Payment can be made in two ways. Make payment using quote, One shot payment (pay
 > Case 1: **PAYMENT WITH FORWARD QUOTE**
 - OI wants to initiate quotes request to make a payment with quote. A quote can be forward or reverse.
 - Refer Quotes Use cases 1,2 or 3 to make forward or reverse quote request.
-- Proposal Id from the quotes response should be used make payment request
+- Proposal Id from the quotes response should be used to make payment request
 - Please refer to #Usecase - 1 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details. 
 
 > Case 2: **FORWARD PAYMENT WITHOUT QUOTE WITH NOT FEES INCLUDED FOR PERSON TO BUSINESS PAYMENT TYPE**
-- OI wants to make a direct payment without making separate a quote request .
+- OI wants to make a direct payment without making a separate quote request .
 - For one shot payment, quotes related information need to be passed in payment request itself.
 - In this case payment request consists of forward quote without fees included and P2B payment type information.  
 - Please refer to #Usecase - 2 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details.
 
 > Case 3: **FORWARD PAYMENT WITHOUT QUOTE WITH FEES INCLUDED FOR PERSON TO PERSON PAYMENT TYPE**
-- OI wants to make a direct payment without making separate a quote request .
+- OI wants to make a direct payment without making a separate quote request .
 - For one shot payment, quotes related information need to be passed in payment request itself.
 - In this case payment request consists of forward quote with fees included and P2P payment type information.  
 - Please refer to #Usecase - 3 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details.
 
 > Case 4: **REVERSE PAYMENT WITHOUT QUOTE FOR BUSINESS TO PERSON PAYMENT TYPE**
-- OI wants to make a direct payment without making separate a quote request .
+- OI wants to make a direct payment without making a separate quote request .
 - For one shot payment, quotes related information need to be passed in payment request itself.
 - In this case payment request consists of reverse quote and B2P payment type information.  
 - Please refer to #Usecase - 4 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details.
 
 > Case 5: **FORWARD PAYMENT WITHOUT QUOTE FOR BUSINESS TO BUSINESS PAYMENT TYPE**
-- OI wants to make a direct payment without making separate a quote request .
+- OI wants to make a direct payment without making a separate quote request .
 - For one shot payment, quotes related information need to be passed in payment request itself.
 - In this case payment request consists of forward quote with fees included and B2B payment type information.  
 - Please refer to #Usecase - 5 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details.
 
 > Case 6: **FORWARD PAYMENT WITHOUT QUOTE FOR GOVERNMENT TO PERSON PAYMENT TYPE**
-- OI wants to make a direct payment without making separate a quote request .
+- OI wants to make a direct payment without making a separate quote request .
 - For one shot payment, quotes related information need to be passed in payment request itself.
 - In this case payment request consists of forward quote with fees included and G2P payment type information.  
 - Please refer to #Usecase - 6 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details.
@@ -169,7 +169,7 @@ Payment can be made in two ways. Make payment using quote, One shot payment (pay
 > Case 9:  **PAYMENT WITH FORWARD QUOTE IN JSON FORMAT**
 - OI wants to initiate quotes request to make a payment with quote in Json format. 
 - In this example forward quote with fees included is used.
-- Proposal Id from the quotes response should be used make payment request
+- Proposal Id from the quotes response should be used to make payment request
 - Please refer to #Usecase - 9 in [RemittanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\RemittanceAPITest.java) for details. 
       
 
@@ -335,7 +335,7 @@ Get All Accounts Balances and Get account balance by ID.
 	Customer is enrolled for Prefund queuing so queued balance is provided in balance details response.
 
 > Case 2: ** RETRIEVE ACCOUNT BALANCES BY ACCOUNTID WITH BALANCE INCLUDED **
-- OI can call this method to know the  details of Account Balances for particuler account.
+- OI can call this method to know the  details of Account Balances for particular account.
 - For balance api we need to pass partner-id and query param include_balance=true and Account id.  
 - Refer to #Usecase - 2 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 - If Balance details contains Queued Balance then 
@@ -347,7 +347,7 @@ Get All Accounts Balances and Get account balance by ID.
 - Refer to #Usecase - 3 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
 > Case 4: ** RETRIEVE ACCOUNT BALANCES BY ACCOUNTID WITH ENCRYPTION WITH BALANCE INCLUDED **
-- OI can call this method to know the  details of Account Balances for particuler account with Encryption.
+- OI can call this method to know the  details of Account Balances for particular account with Encryption.
 - For balance api we need to pass partner-id and query param include_balance=true and Account id.  
 - Refer to #Usecase - 4 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
@@ -357,7 +357,7 @@ Get All Accounts Balances and Get account balance by ID.
 - Refer to #Usecase - 5 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
 > Case 6: ** RETRIEVE ACCOUNT BALANCES BY ACCOUNTID WITH BALANCE NOT INCLUDED **
-- OI can call this method to know the  details of Account Balances for particuler account.
+- OI can call this method to know the  details of Account Balances for particular account.
 - For this we need to pass partner-id and query param include_balance=false and Account id.  
 - Refer to #Usecase - 6 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
@@ -367,7 +367,7 @@ Get All Accounts Balances and Get account balance by ID.
 - Refer to #Usecase - 7 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
 > Case 8: ** RETRIEVE ACCOUNT BALANCES BY ACCOUNTID WITH ENCRYPTION WITH BALANCE NOT INCLUDED **
-- OI can call this method to know the  details of Account Balances for particuler account with Encryption.
+- OI can call this method to know the  details of Account Balances for particular account with Encryption.
 - For this we need to pass partner-id and query param include_balance=false and Account id.  
 - Refer to #Usecase - 8 in [BalanceAPITest.java](./src\test\java\com\mastercard\crossborder\api\BalanceAPITest.java) for details.
 
@@ -508,17 +508,17 @@ N] [Generate IBAN API](https://developer.mastercard.com/send-cross-border/docume
 
 > Case 1: **GENERATE EXISTING IBAN ACCOUNT WITH ACCOUNT AND BANK DETAILS**
 - OI can call this method to generate an existing valid IBAN account
-- In this use case, we need to pass partner ID and populate all the fields in the API. A successful response would result will contain a valid IBAN.
+- In this use case, we need to pass partner ID and populate all the fields in the API. A successful response will contain a valid IBAN.
 - Use case link
 
 > Case 2: **GENERATE EXISTING IBAN WITH ACCOUNT URI ONLY**
 - OI can call this method to generate an existing valid IBAN account
-- In this use case, we need to pass partner ID and populate the account URI only. A successful response would result will contain a valid IBAN.
+- In this use case, we need to pass partner ID and populate the account URI only. A successful response will contain a valid IBAN.
 - Use case link
 
 > Case 3: **GENERATE EXISTING IBAN WITH COUNTRY, BRANCH CODE AND ACCOUNT NUMBER**
 - OI can call this method to generate an existing valid IBAN account
-- In this use case, we need to pass partner ID and populate the country, branch and account number. A successful response would result will contain a valid IBAN.
+- In this use case, we need to pass partner ID and populate the country, branch and account number. A successful response will contain a valid IBAN.
 - Use case link
 
 > Case 4: **ERROR HANDLING**

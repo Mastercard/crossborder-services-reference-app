@@ -298,7 +298,7 @@ public class QuotesAPITest {
                 assertThat(source, anyOf(is("Service"), is("Gateway")));
             }
             else{
-                Assert.fail("Exepcted exception not received");
+                Assert.fail("Expected exception not received");
             }
         }
     }

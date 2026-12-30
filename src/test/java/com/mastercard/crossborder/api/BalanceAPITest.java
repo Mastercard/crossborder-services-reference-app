@@ -117,11 +117,11 @@ public class BalanceAPITest {
 
         } catch (ServiceException re) {
             Assert.fail(re.getMessage());
-            logger.error("Retrieve Balace by PartnerID with balance included has failed {}", re.getMessage());
+            logger.error("Retrieve Balance by PartnerID with balance included has failed {}", re.getMessage());
         }
     }
      /*
-        #Usecase - 3 - **RETRIEVE ACCOUNTS BALANCES BY PARTNER ID WITH ENCRPTION WITH BALANCE INCLUDED**
+        #Usecase - 3 - **RETRIEVE ACCOUNTS BALANCES BY PARTNER ID WITH ENCRYPTION WITH BALANCE INCLUDED**
 
     */
 
@@ -233,11 +233,11 @@ public class BalanceAPITest {
 
         } catch (ServiceException re) {
             Assert.fail(re.getMessage());
-            logger.error("Retrieve Balace by PartnerID has failed {}", re.getMessage());
+            logger.error("Retrieve Balance by PartnerID has failed {}", re.getMessage());
         }
     }
     /*
-      #Usecase - 7 - **RETRIEVE ACCOUNTS BALANCES BY PARTNER ID WITH ENCRPTION AND BALANCE NOT INCLUDED**
+      #Usecase - 7 - **RETRIEVE ACCOUNTS BALANCES BY PARTNER ID WITH ENCRYPTION AND BALANCE NOT INCLUDED**
 
   */
     @Test
@@ -264,7 +264,7 @@ public class BalanceAPITest {
         }
     }
     /*
-     #Usecase - 8- **RETRIEVE ACCOUNTS BALANCES BY ACCOUNT ID WITH ENCRPTION AND BALANCE NOT INCLUDED**
+     #Usecase - 8- **RETRIEVE ACCOUNTS BALANCES BY ACCOUNT ID WITH ENCRYPTION AND BALANCE NOT INCLUDED**
 
  */
     @Test
@@ -280,15 +280,15 @@ public class BalanceAPITest {
                 headers.add(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON);
                 Account accountResponse = balanceAPI.getAcctBalanceByIdWithEncryption(headers, requestParams);
                 if (null != accountResponse) {
-                    logger.info("Retrieve Balance by ID with Encrption and balance not included is Successful with AccountId {}", accountResponse.getAccountId());
+                    logger.info("Retrieve Balance by ID with Encryption and balance not included is Successful with AccountId {}", accountResponse.getAccountId());
                     Assert.assertEquals(STATUS,accountResponse.getAccountState());
                 } else {
-                    logger.info("Retrieve Balance by ID with Encrption and balance not included has failed");
-                    Assert.fail("Retrieve Balance by ID with Encrption and balance not included has failed");
+                    logger.info("Retrieve Balance by ID with Encryption and balance not included has failed");
+                    Assert.fail("Retrieve Balance by ID with Encryption and balance not included has failed");
                 }
             } catch (ServiceException re) {
                 Assert.fail(re.getMessage());
-                logger.error("Retrieve Balance by ID with Encrption and balance not included has failed {}", re.getMessage());
+                logger.error("Retrieve Balance by ID with Encryption and balance not included has failed {}", re.getMessage());
             }
         }
         else
