@@ -53,7 +53,7 @@ public class EncryptionUtils {
 		public static String jweDecrypt(String cipher, Resource privateKeyFile,String decryptionKeyAlias, String decryptionPassword) throws ServiceException {
 
 			try {
-				// Decrypt JWE with CEK directly, with the DirectDecrypter in promiscuous mode
+				// Decrypt JWE with the RSA private key
 				JWEObject jwe = JWEObject.parse(cipher);
 				jwe.decrypt(new RSADecrypter(getPrivateKey(privateKeyFile,decryptionKeyAlias,decryptionPassword)));
 				return jwe.getPayload().toString();

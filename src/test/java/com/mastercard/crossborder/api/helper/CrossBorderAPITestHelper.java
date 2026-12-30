@@ -168,7 +168,7 @@ public class CrossBorderAPITestHelper {
 
     /**
      * This method will set data for forward quote with fees included and payment type is P2P.
-     * For Payemnt type P2P following information should be set
+     * For Payment type P2P following information should be set
      * senders information -> firstname, lastname should be set, middlename being optional.
      * recipients information -> firstname, lastname should be set, middlename being optional
      * @return RemittanceRequest
@@ -265,7 +265,7 @@ public class CrossBorderAPITestHelper {
 
     /**
      * This method will set data for forward quote with fees included and payment type is B2B.
-     * For Payemnt type B2B following information should be set
+     * For Payment type B2B following information should be set
      * senders information -> Organization name
      * recipients information -> Organization name
      * @return RemittanceRequest
@@ -358,7 +358,7 @@ public class CrossBorderAPITestHelper {
 
     /**
      * This method will set data for forward quote with fees included and payment type is G2P.
-     * For Payemnt type G2P following information should be set
+     * For Payment type G2P following information should be set
      * senders information -> Organization name
      * recipients information -> firstname, lastname should be set, middlename being optional
      * @return RemittanceRequest
@@ -500,7 +500,7 @@ public class CrossBorderAPITestHelper {
 
     /**
      * This method will set data for forward quote with fees included and payment type is B2P.
-     * For Payemnt type B2P following information should be set
+     * For Payment type B2P following information should be set
      * senders information -> Organization name
      * recipients information -> firstname, lastname should be set, middlename being optional
      * @return RemittanceRequest
